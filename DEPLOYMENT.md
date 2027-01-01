@@ -1,8 +1,8 @@
 # GPA Nepal — supervised release checklist
 
 Target: `gpa.monsoonghimire.com.np`  
-Suggested separate repository: `monsoonghimire/gpa-nepal`  
-Candidate: 1.0.0-rc.2 (January 1, 2027)
+Separate repository: `monsoonghimire/gpa-nepal`  
+Release: 1.1.0 (January 1, 2027)
 
 ## 1. Before publication
 - [x] User-approved v0.5 design retained.
@@ -75,5 +75,10 @@ For an offline HTML preview run `python3 build_preview.py`.
 - Domain management: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
 - Domain verification: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages
 
-## Status
-The separate public repository was created with owner approval. No website hosting or DNS changes have been performed in preparing this release candidate. Local browser binary is missing, but GitHub Actions run #1 completed successfully. It passed 70 tests, static release checks, and the Chromium PDF/desktop/mobile/offline smoke test. The PDF design was also visually checked with a Canvas-compatible renderer. See https://github.com/monsoonghimire/gpa-nepal/actions/runs/53122440706.
+## v1.1 hosting and SEO
+GitHub Pages publishes the main branch at the existing custom HTTPS domain. Keep the existing CNAME and DNS setup unchanged. Before updating main, run the full quality workflow on a release branch.
+Regenerate pages with `npm run build:pages` and confirm all four canonical URLs in `sitemap.xml`.
+After deployment, check the homepage and examination pages, robots.txt and sitemap.xml over HTTPS. Verify the GPA-specific property in Google Search Console, submit the sitemap, and inspect each public URL. Indexing and ranking are not guaranteed.
+- Google SEO Starter Guide: https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+- Sitemap documentation: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+- Search Console: https://search.google.com/search-console

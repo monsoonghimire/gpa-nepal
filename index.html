@@ -3,13 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Calculate your BLE, SEE or NEB Class 12 GPA from marks or letter grades, using Nepal's credit-weighted grading system.">
+<meta name="description" content="Free unofficial GPA calculator for Nepal&#x27;s BLE Class 8, SEE Class 10 and NEB Class 12. Enter marks or grades, choose subjects and download a private GPA report.">
 <meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
 <meta name="application-name" content="GPA Nepal">
-<meta name="version" content="1.0.0-rc.2">
+<meta name="version" content="1.1.0">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>GPA Nepal — GPA Calculator</title>
+<title>GPA Nepal – BLE, SEE &amp; NEB GPA Calculator</title>
+<link rel="canonical" href="https://gpa.monsoonghimire.com.np/">
+<link rel="icon" type="image/png" sizes="96x96" href="favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GPA Nepal">
+<meta property="og:title" content="GPA Nepal – BLE, SEE &amp; NEB GPA Calculator">
+<meta property="og:description" content="Free unofficial GPA calculator for Nepal&#x27;s BLE Class 8, SEE Class 10 and NEB Class 12. Enter marks or grades, choose subjects and download a private GPA report.">
+<meta property="og:url" content="https://gpa.monsoonghimire.com.np/">
+<meta property="og:image" content="https://gpa.monsoonghimire.com.np/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GPA Nepal — BLE, SEE and NEB GPA calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GPA Nepal – BLE, SEE &amp; NEB GPA Calculator">
+<meta name="twitter:description" content="Free unofficial GPA calculator for Nepal&#x27;s BLE Class 8, SEE Class 10 and NEB Class 12. Enter marks or grades, choose subjects and download a private GPA report.">
+<meta name="twitter:image" content="https://gpa.monsoonghimire.com.np/social.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"GPA Nepal","url":"https://gpa.monsoonghimire.com.np/"}</script>
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.mjs"></script>
 </head>
@@ -81,8 +97,17 @@
     </aside>
   </div>
   <section id="grading" class="details-grid">
-    <article class="panel info-card"><h2>Grading system</h2><table class="grading-table"><thead><tr><th>Percentage</th><th>Grade</th><th>Grade point</th></tr></thead><tbody id="grade-scale"></tbody></table><a class="source-link" href="https://moecdc.gov.np/content/647/letter-grading-directory--2083/" target="_blank" rel="noopener noreferrer">Letter Grading Directive, 2083 ↗</a></article>
+    <article class="panel info-card"><h2>Grading system</h2><table class="grading-table"><thead><tr><th>Percentage</th><th>Grade</th><th>Grade point</th></tr></thead><tbody id="grade-scale"><tr><td>90–100%</td><td>A+</td><td>4.0</td></tr><tr><td>80–&lt;90%</td><td>A</td><td>3.6</td></tr><tr><td>70–&lt;80%</td><td>B+</td><td>3.2</td></tr><tr><td>60–&lt;70%</td><td>B</td><td>2.8</td></tr><tr><td>50–&lt;60%</td><td>C+</td><td>2.4</td></tr><tr><td>40–&lt;50%</td><td>C</td><td>2.0</td></tr><tr><td>35–&lt;40%</td><td>D</td><td>1.6</td></tr><tr><td>Below 35%</td><td>NG</td><td>—</td></tr></tbody></table><a class="source-link" href="https://moecdc.gov.np/content/647/letter-grading-directory--2083/" target="_blank" rel="noopener noreferrer">Letter Grading Directive, 2083 ↗</a></article>
     <article class="panel info-card"><h2>How GPA is calculated</h2><p>Marks are converted into grade points separately for theory and internal assessment. Each grade point is weighted by its credit hours.</p><div class="formula"><div>Σ (grade point × credit hours)</div><div class="fraction-line"></div><div>Total credit hours</div></div><p>At least D in theory and C in internal assessment are required for the original certificates under the directive. The calculator withholds a numeric GPA when an entered component is below these minimums.</p><details class="source-details"><summary>Subject data sources</summary><div id="preset-sources"></div></details></article>
+  </section>
+  <!-- examination guide -->
+  <section class="panel info-card exam-guide" aria-labelledby="exam-pages-heading">
+    <h2 id="exam-pages-heading">Examination calculators</h2>
+    <nav class="exam-links" aria-label="Examination pages">
+      <a href="ble/"><strong>BLE GPA Calculator</strong><span>Class 8 · Basic Level Examination</span></a>
+      <a href="see/"><strong>SEE GPA Calculator</strong><span>Class 10 · Secondary Education Examination</span></a>
+      <a href="neb/"><strong>NEB GPA Calculator</strong><span>Class 12 · Science, Management &amp; Humanities</span></a>
+    </nav>
   </section>
 </main>
 <footer class="site-footer"><span>GPA Nepal</span><span>Designed &amp; developed by <a href="https://monsoonghimire.com.np/" target="_blank" rel="noopener noreferrer">Monsoon Ghimire</a></span></footer>

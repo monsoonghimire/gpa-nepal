@@ -7,7 +7,7 @@ import { makeReportData, downloadReport } from "./report.mjs";
 const $=selector=>document.querySelector(selector);
 const rows=$("#rows");
 const classNames={BLE:"Class 8",SEE:"Class 10",NEB:"Class 12"};
-let exam="BLE", mode="marks", activePreset="ble-standard", sourcePreset=activePreset;
+let exam=$('[name="exam"]:checked').value, mode="marks", activePreset=presets.find(p=>p.exam===exam).id, sourcePreset=activePreset;
 let subjects=makeTemplate(activePreset), nextId=100, attempted=false, lastSummary;
 const openEditors=new Set();
 const gradeOptions='<option value="">—</option>'+bands.map(([,g])=>'<option>'+g+'</option>').join("");
@@ -267,10 +267,4 @@ function setTheme(theme){
 }
 $("#theme").addEventListener("click",()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark"));
 try{setTheme(localStorage.getItem("gpa-nepal-theme")==="dark"?"dark":"light");}catch{setTheme("light");}
-for(const [i,[min,grade,point]] of bands.entries()){
-  const tr=document.createElement("tr");
-  const range=i===0?"90–100%":grade==="NG"?"Below 35%":min+"–<"+bands[i-1][0]+"%";
-  for(const value of [range,grade,point===null?"—":point.toFixed(1)]){const td=document.createElement("td");td.textContent=value;tr.append(td);}
-  $("#grade-scale").append(tr);
-}
 updatePresetOptions();updateTemplateInfo();render();

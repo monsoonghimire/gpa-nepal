@@ -12,11 +12,12 @@ const {chromium}=require("playwright");
 const root=dirname(dirname(fileURLToPath(import.meta.url)));
 const assets={"/":"index.html","/index.html":"index.html","/style.css":"style.css",
   "/engine.mjs":"engine.mjs","/subjects.mjs":"subjects.mjs","/view-model.mjs":"view-model.mjs",
-  "/report.mjs":"report.mjs","/app.mjs":"app.mjs"};
+  "/report.mjs":"report.mjs","/app.mjs":"app.mjs","/favicon.png":"favicon.png",
+  "/ble/":"ble/index.html","/see/":"see/index.html","/neb/":"neb/index.html"};
 const server=createServer(async(req,res)=>{
   const file=assets[new URL(req.url,"http://localhost").pathname];
   if(!file){res.writeHead(404).end();return;}
-  const type=file.endsWith(".mjs")?"text/javascript":file.endsWith(".css")?"text/css":"text/html";
+  const type=file.endsWith(".mjs")?"text/javascript":file.endsWith(".css")?"text/css":file.endsWith(".png")?"image/png":"text/html";
   res.writeHead(200,{"Content-Type":type+"; charset=utf-8"}).end(await readFile(join(root,file)));
 });
 // Check the actual foreground/background contrast of all dropdown options.
@@ -60,7 +61,7 @@ let browser;
 try{
   await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
   const url="http://127.0.0.1:"+server.address().port;
-  browser=await chromium.launch({headless:true});
+  browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{})});
   const context=await browser.newContext({viewport:{width:1280,height:900},colorScheme:"dark",acceptDownloads:true});
   const page=await context.newPage(), errors=[];
   page.on("pageerror",e=>errors.push(String(e)));
@@ -116,6 +117,20 @@ try{
   await page.locator("#example").click();
   assert.equal(await page.locator("#count").textContent(),"7");
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Mobile horizontal overflow");
+  // All SEO landing pages must load the same tested calculator with the correct default.
+  for(const [slug,exam,count,credits] of [["ble","BLE","7","32"],["see","SEE","7","32"],["neb","NEB","6","27"]]){
+    await page.goto(url+"/"+slug+"/");
+    await page.locator("#rows .subject-entry").first().waitFor();
+    assert.equal(await page.locator('[name="exam"]:checked').inputValue(),exam);
+    assert.equal(await page.locator("#count").textContent(),count);
+    assert.equal(await page.locator("#credits").textContent(),credits);
+    assert.match(await page.locator("h1").textContent(),new RegExp(exam));
+    await page.locator("#example").click();
+    assert.match(await page.locator("#result").textContent(),/^\d\.\d\d$/);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Mobile overflow on "+slug);
+  }
+  await page.locator('.brand').click();
+  await page.waitForURL(url+"/");
   // The standalone file must execute under its generated hash-based CSP, even on file://.
   const preview=join(temp,"preview.html");
   execFileSync("python3",[join(root,"build_preview.py"),preview]);

@@ -1,6 +1,12 @@
-# GPA Nepal — 1.0 release candidate (RC2)
+# GPA Nepal — v1.1 SEO and Growth
 Developer: Monsoon Ghimire  
-Planned domain: gpa.monsoonghimire.com.np
+Live site: https://gpa.monsoonghimire.com.np/
+
+## v1.1 — SEO and growth
+- Three crawlable, fully functional examination pages: [BLE](https://gpa.monsoonghimire.com.np/ble/), [SEE](https://gpa.monsoonghimire.com.np/see/), [NEB](https://gpa.monsoonghimire.com.np/neb/).
+- Unique titles, descriptions, self-referencing canonical URLs, social previews, homepage WebSite markup, sitemap, robots.txt and static grading information.
+- Shared calculation/PDF modules with exam-specific default selection. Regenerate examination HTML after changing the homepage with `npm run build:pages`.
+- No ranking or indexing guarantee; use Google Search Console to monitor coverage, search queries, impressions and clicks. No visitor tracking or collection of student information added.
 
 ## RC2 refinements
 - Explicit theme-aware dropdown colors, with a native accessible customizable picker in supporting browsers and a native fallback elsewhere.
@@ -59,7 +65,7 @@ withholds the result. Subject "GP" is a weighted grade point, not a claimed offi
   additional research. Custom mode is available for verified values.
 - Minimum grade rules are a conservative product decision for estimates, not a certificate decision.
 - 70 automated Node tests passed; static HTML and portable script were checked. The PDF rendering was visually inspected using a native Canvas-compatible renderer and opened as an A4 PDF. GitHub Actions run #1 successfully executed Chromium automation for desktop and 360px mobile width, including grade and elective changes, PDF downloads and the offline preview. Manual testing on real student devices is still recommended.
-- Design approved through v0.5. Nothing deployed yet. Browser smoke QA passed in GitHub Actions. Verify real devices and obtain publication approval before promoting the release candidate.
+- Design approved through v0.5. The production site uses GitHub Pages with custom HTTPS. Run quality checks and review any new release on real devices.
 
 ## v0.5 report refinements
 - Pale sky-blue report accent, serif title, compact student/exam information, serial numbers and verified theory subject reference codes.

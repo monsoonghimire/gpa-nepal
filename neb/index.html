@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Calculate your NEB Class 12 GPA for Science, Management or Humanities in Nepal. Select registered electives, enter theory and internal marks or grades and download an unofficial report.">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta name="application-name" content="GPA Nepal">
+<meta name="version" content="1.1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>NEB Class 12 GPA Calculator – Nepal | GPA Nepal</title>
+<link rel="canonical" href="https://gpa.monsoonghimire.com.np/neb/">
+<link rel="icon" type="image/png" sizes="96x96" href="../favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GPA Nepal">
+<meta property="og:title" content="NEB Class 12 GPA Calculator – Nepal | GPA Nepal">
+<meta property="og:description" content="Calculate your NEB Class 12 GPA for Science, Management or Humanities in Nepal. Select registered electives, enter theory and internal marks or grades and download an unofficial report.">
+<meta property="og:url" content="https://gpa.monsoonghimire.com.np/neb/">
+<meta property="og:image" content="https://gpa.monsoonghimire.com.np/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="GPA Nepal — BLE, SEE and NEB GPA calculator">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NEB Class 12 GPA Calculator – Nepal | GPA Nepal">
+<meta name="twitter:description" content="Calculate your NEB Class 12 GPA for Science, Management or Humanities in Nepal. Select registered electives, enter theory and internal marks or grades and download an unofficial report.">
+<meta name="twitter:image" content="https://gpa.monsoonghimire.com.np/social.png">
+<link rel="stylesheet" href="../style.css">
+<script type="module" src="../app.mjs"></script>
+</head>
+<body id="top">
+<a class="skip-link" href="#calculator">Skip to calculator</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../" aria-label="GPA Nepal home"><span class="brand-symbol" aria-hidden="true">G<span>.</span></span><span>GPA Nepal</span></a>
+    <nav aria-label="Main navigation"><a class="nav-current" href="#calculator">Calculator</a><a href="#grading">Grading system</a></nav>
+    <button class="icon-button theme-toggle" id="theme" type="button" aria-label="Switch to dark mode" title="Switch theme"><span id="theme-icon" aria-hidden="true">☾</span></button>
+  </div>
+</header>
+<main class="page">
+  <noscript><p class="result-note">Please enable JavaScript to calculate your GPA and generate a local PDF report.</p></noscript>
+  <section class="hero">
+    <div><h1>NEB Class 12 GPA calculator.</h1><p>Estimate your Class 12 NEB GPA for Science, Management or Humanities.</p></div>
+  </section>
+  <div class="workspace" id="calculator">
+    <section class="editor panel" aria-label="GPA calculator">
+      <div class="panel-top">
+        <fieldset class="exam-selector"><legend>Choose your examination</legend>
+          <label><input name="exam" type="radio" value="BLE"><span><strong>BLE</strong><small>Class 8</small></span></label>
+          <label><input name="exam" type="radio" value="SEE"><span><strong>SEE</strong><small>Class 10</small></span></label>
+          <label><input name="exam" type="radio" value="NEB" checked><span><strong>NEB</strong><small>Class 12</small></span></label>
+        </fieldset>
+        <div class="configuration">
+          <div class="template-field"><label for="preset">Subject combination</label><select id="preset"></select></div>
+          <fieldset class="mode-selector"><legend>Enter using</legend><div class="segmented">
+            <label><input type="radio" name="mode" value="marks" checked><span>Marks</span></label>
+            <label><input type="radio" name="mode" value="grades"><span>Grades</span></label>
+          </div></fieldset>
+        </div>
+        <p class="helper" id="template-note"></p>
+        <fieldset id="subject-choices" class="subject-choices" hidden>
+          <legend>Choose your subjects</legend>
+          <div id="choice-fields" class="choice-fields"></div>
+          <p class="helper" id="choice-note"></p>
+        </fieldset>
+      </div>
+      <form id="gpa-form" novalidate>
+        <div class="subject-heading">
+          <h2>Subjects</h2>
+          <button type="button" id="example" class="text-button">Try an example <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="subject-list" aria-label="Subject inputs">
+          <div class="table-head" aria-hidden="true"><span>Subject</span><span>Theory</span><span>Internal</span><span>GP</span><span></span></div>
+          <div id="rows"></div>
+        </div>
+        <button type="button" id="add" class="add-button"><span aria-hidden="true">+</span> Add a subject</button>
+        <div class="form-actions"><button class="primary" type="submit">Calculate GPA <span aria-hidden="true">→</span></button><button id="clear" type="button" class="secondary">Clear entries</button></div>
+      </form>
+    </section>
+    <aside class="result-panel panel" aria-label="GPA result">
+      <div class="result-header"><h2>Your result</h2><span id="result-exam">NEB · Class 12</span></div>
+      <div class="result-number" aria-live="polite"><span>Estimated GPA</span><div><strong id="result">—</strong><small>/ 4.00</small></div><p id="status">Complete your subject entries to see your GPA.</p></div>
+      <div class="completion"><div><span>Components entered</span><strong id="progress-label">0 / 12</strong></div><progress aria-label="Completed subject components" id="completion" value="0" max="12">0 of 12</progress></div>
+      <div class="summary-data"><div><span>Subjects</span><strong id="count">6</strong></div><div><span>Credit hours</span><strong id="credits">27</strong></div></div>
+      <div id="warnings" class="warnings" hidden></div>
+      <div class="report-controls">
+        <label for="student-name">Student name</label>
+        <input id="student-name" type="text" maxlength="100" autocomplete="off" placeholder="Enter your full name">
+        <label for="symbol-number">Symbol number <span class="optional-field">(optional)</span></label>
+        <input id="symbol-number" type="text" maxlength="32" autocomplete="off" placeholder="Only if you want it on the PDF">
+        <button class="secondary copy-button" id="download" type="button" disabled>Download GPA report <span aria-hidden="true">↓</span></button>
+        <p class="helper" id="download-status" role="status">Enter your name and complete the calculator to download a PDF.</p>
+      </div>
+      <p class="privacy">Calculated on your device. GPA Nepal does not store or transmit your name, symbol number or marks.</p>
+      <div class="result-note">Unofficial estimate. Confirm your examination year, subject combination and credit hours against your official grade sheet.</div>
+    </aside>
+  </div>
+  <section id="grading" class="details-grid">
+    <article class="panel info-card"><h2>Grading system</h2><table class="grading-table"><thead><tr><th>Percentage</th><th>Grade</th><th>Grade point</th></tr></thead><tbody id="grade-scale"><tr><td>90–100%</td><td>A+</td><td>4.0</td></tr><tr><td>80–&lt;90%</td><td>A</td><td>3.6</td></tr><tr><td>70–&lt;80%</td><td>B+</td><td>3.2</td></tr><tr><td>60–&lt;70%</td><td>B</td><td>2.8</td></tr><tr><td>50–&lt;60%</td><td>C+</td><td>2.4</td></tr><tr><td>40–&lt;50%</td><td>C</td><td>2.0</td></tr><tr><td>35–&lt;40%</td><td>D</td><td>1.6</td></tr><tr><td>Below 35%</td><td>NG</td><td>—</td></tr></tbody></table><a class="source-link" href="https://moecdc.gov.np/content/647/letter-grading-directory--2083/" target="_blank" rel="noopener noreferrer">Letter Grading Directive, 2083 ↗</a></article>
+    <article class="panel info-card"><h2>How GPA is calculated</h2><p>Marks are converted into grade points separately for theory and internal assessment. Each grade point is weighted by its credit hours.</p><div class="formula"><div>Σ (grade point × credit hours)</div><div class="fraction-line"></div><div>Total credit hours</div></div><p>At least D in theory and C in internal assessment are required for the original certificates under the directive. The calculator withholds a numeric GPA when an entered component is below these minimums.</p><details class="source-details"><summary>Subject data sources</summary><div id="preset-sources"></div></details></article>
+  </section>
+  <section class="panel info-card exam-guide"><h2>Calculate your NEB Class 12 GPA</h2>
+<p>Choose the subject combination that matches your registered curriculum. General education templates support Science with Computer Science or Biology, Management and Humanities. English carries 4 credits, Nepali 3 credits and the typical remaining four credit-bearing subjects 5 credits each, totalling 27 credits. Select three electives from different groups where applicable.</p>
+<p>For the Science Computer Science template, Physics, Chemistry and Mathematics have 75 theory and 25 internal marks, while Computer Science has 50 theory and 50 internal marks. Component credits follow the subject's specified split.</p>
+<h3>Worked example: Class 12 Mathematics</h3>
+<p>With 60/75 in theory (A, 3.6) and 23/25 in internal assessment (A+, 4.0), the 3.75 and 1.25-credit components give (3.6 × 3.75 + 4.0 × 1.25) ÷ 5 = <strong>3.70</strong>. Include all required credit-bearing subjects to estimate your overall GPA; exclude non-credit subjects. Confirm technical or other curricula separately.</p>
+<p><a href="https://butwal.neb.gov.np/get-file/downloads/Downloads-202607241641052900.pdf" target="_blank" rel="noopener noreferrer">Source: NEB subject, full-mark and credit-hour tables (pp. 23–30) ↗</a> · <a href="https://surkhet.neb.gov.np/neb-notice-file/Notices-202508301214059778.pdf#page=59" target="_blank" rel="noopener noreferrer">Curriculum structure ↗</a></p></section>
+  <section class="panel info-card exam-guide" aria-labelledby="exam-pages-heading">
+    <h2 id="exam-pages-heading">Examination calculators</h2>
+    <nav class="exam-links" aria-label="Examination pages">
+      <a href="../ble/"><strong>BLE GPA Calculator</strong><span>Class 8 · Basic Level Examination</span></a>
+      <a href="../see/"><strong>SEE GPA Calculator</strong><span>Class 10 · Secondary Education Examination</span></a>
+      <a href="../neb/" aria-current="page"><strong>NEB GPA Calculator</strong><span>Class 12 · Science, Management &amp; Humanities</span></a>
+    </nav>
+  </section>
+</main>
+<footer class="site-footer"><span>GPA Nepal</span><span>Designed &amp; developed by <a href="https://monsoonghimire.com.np/" target="_blank" rel="noopener noreferrer">Monsoon Ghimire</a></span></footer>
+</body>
+</html>
