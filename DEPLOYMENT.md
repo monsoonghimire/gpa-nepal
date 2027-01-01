@@ -78,7 +78,7 @@ For an offline HTML preview run `python3 build_preview.py`.
 ## v1.1 hosting and SEO
 GitHub Pages publishes the main branch at the existing custom HTTPS domain. Keep the existing CNAME and DNS setup unchanged. Before updating main, run the full quality workflow on a release branch.
 Regenerate pages with `npm run build:pages` and confirm all four canonical URLs in `sitemap.xml`.
-After deployment, check the homepage and examination pages, robots.txt and sitemap.xml over HTTPS. Verify the GPA-specific property in Google Search Console, submit the sitemap, and inspect each public URL. Indexing and ranking are not guaranteed.
+After deployment, check the homepage and examination pages, robots.txt and sitemap.xml over HTTPS. Verify the GPA-specific property in Google Search Console, submit the sitemap, and inspect each public URL. Indexing and ranking are not guaranteed. Preserve the homepage Google site verification meta tag; it proves ownership of the HTTPS URL-prefix property without changing any DNS records.
 - Google SEO Starter Guide: https://developers.google.com/search/docs/fundamentals/seo-starter-guide
 - Sitemap documentation: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
 - Search Console: https://search.google.com/search-console

@@ -44,7 +44,7 @@ PAGES = {
 }
 
 def page(slug, data, home):
-    html = home
+    html = re.sub(r'\n<meta name="google-site-verification"[^>]*>', "", home)
     html = re.sub(r'<title>.*?</title>', f'<title>{escape(data["title"])}</title>', html)
     html = re.sub(r'(<meta name="description" content=")[^"]*(">)', lambda m:m[1]+escape(data["description"], quote=True)+m[2], html)
     html = re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*(">)', lambda m:m[1]+escape(data["title"],quote=True)+m[2], html)

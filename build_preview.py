@@ -8,6 +8,7 @@ import sys
 root = Path(__file__).resolve().parent
 destination = Path(sys.argv[1]) if len(sys.argv) > 1 else root / "GPA-Nepal-Preview.html"
 html = (root / "index.html").read_text(encoding="utf-8")
+html = re.sub(r'\n<meta name="google-site-verification"[^>]*>', "", html)
 css = (root / "style.css").read_text(encoding="utf-8")
 parts = []
 for filename in ["engine.mjs", "subjects.mjs", "view-model.mjs", "report.mjs", "app.mjs"]:
