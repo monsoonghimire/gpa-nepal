@@ -33,6 +33,7 @@ function updateTemplateInfo(){
   const p=presets.find(p=>p.id===sourcePreset);
   $("#template-note").textContent=activePreset && p ? p.note : "Custom entry · confirm all required credit-bearing subjects, marks and credits.";
   renderChoices();
+  $("#template-note").hidden=!$("#subject-choices").hidden;
   $("#add").hidden=Boolean(activePreset);
   $("#preset-sources").replaceChildren();
   if(!p){$("#preset-sources").textContent="Check your school or municipality's current grade sheet.";return;}
@@ -45,7 +46,9 @@ function renderChoices(){
   const slots=activePreset?getChoiceSlots(exam,subjects.map(s=>s.catalogId)):[];
   $("#subject-choices").hidden=!slots.length;
   $("#choice-fields").replaceChildren();
-  $("#choice-note").textContent=exam==="NEB"?"Select three electives from different groups. Your registered combination must match your school records.":exam==="SEE"?"Select one subject from Optional I and one from Optional II. Common options are listed; use Custom subjects for other registered subjects.":"Confirm local subject marks and credit hours with your school or municipality.";
+  const presetNote=presets.find(p=>p.id===sourcePreset)?.note??"Match your registered subjects and credits.";
+  const choiceNote=exam==="NEB"?"Select three electives from distinct groups. ":exam==="SEE"?"Choose one from each optional group. Use Custom subjects for other registered options. ":"";
+  $("#choice-note").textContent=choiceNote+presetNote;
   for(const slot of slots){
     const label=document.createElement("label"), select=document.createElement("select");
     label.textContent=slot.label;

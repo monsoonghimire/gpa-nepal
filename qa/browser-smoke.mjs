@@ -19,13 +19,49 @@ const server=createServer(async(req,res)=>{
   const type=file.endsWith(".mjs")?"text/javascript":file.endsWith(".css")?"text/css":"text/html";
   res.writeHead(200,{"Content-Type":type+"; charset=utf-8"}).end(await readFile(join(root,file)));
 });
+// Check the actual foreground/background contrast of all dropdown options.
+async function assertMenuContrast(page, theme){
+  const audit=await page.evaluate(()=>{
+    const lum=rgb=>{
+      const [r,g,b]=rgb.match(/[0-9.]+/g).slice(0,3).map(n=>{
+        const c=Number(n)/255;return c<=.04045?c/12.92:((c+.055)/1.055)**2.4;
+      });
+      return .2126*r+.7152*g+.0722*b;
+    };
+    const contrast=(fg,bg)=>{
+      const a=lum(fg),b=lum(bg);
+      return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);
+    };
+    const options=[...document.querySelectorAll("select option,select optgroup")].map(el=>{
+      const css=getComputedStyle(el);
+      return {label:el.textContent,color:css.color,background:css.backgroundColor,ratio:contrast(css.color,css.backgroundColor)};
+    });
+    const select=document.querySelector('select[data-field="grade"]');
+    const supported=CSS.supports("appearance","base-select")&&CSS.supports("selector(::picker(select))");
+    const picker=select&&supported?getComputedStyle(select,"::picker(select)"):null;
+    return {options,supported,gradeScheme:select?getComputedStyle(select).colorScheme:null,
+      picker:picker?{appearance:picker.appearance,ratio:contrast(picker.color,picker.backgroundColor)}:null};
+  });
+  assert(audit.options.length>0,"No dropdown options found");
+  assert(audit.options.every(o=>o.ratio>=4.5),JSON.stringify(audit.options.filter(o=>o.ratio<4.5)));
+  assert(audit.gradeScheme?.includes(theme),"Grade selector must respect the app theme");
+  if(audit.supported){
+    assert.equal(audit.picker.appearance,"base-select");
+    assert(audit.picker.ratio>=4.5,"Grade picker contrast below 4.5:1");
+    const grade=page.locator('select[data-field="grade"]').first();
+    await grade.click();
+    assert(await grade.evaluate(el=>el.matches(":open")),"Grade menu did not open");
+    await page.keyboard.press("Escape");
+  }
+  console.log(theme+" theme dropdown contrast verified across "+audit.options.length+" options.");
+}
 const temp=await mkdtemp(join(tmpdir(),"gpa-nepal-qa-"));
 let browser;
 try{
   await new Promise(resolve=>server.listen(0,"127.0.0.1",resolve));
   const url="http://127.0.0.1:"+server.address().port;
   browser=await chromium.launch({headless:true});
-  const context=await browser.newContext({viewport:{width:1280,height:900},acceptDownloads:true});
+  const context=await browser.newContext({viewport:{width:1280,height:900},colorScheme:"dark",acceptDownloads:true});
   const page=await context.newPage(), errors=[];
   page.on("pageerror",e=>errors.push(String(e)));
   page.on("console",msg=>{if(msg.type()==="error"&&/Content Security Policy/i.test(msg.text()))errors.push(msg.text());});
@@ -33,6 +69,17 @@ try{
   await page.goto(url);
   assert.equal(await page.locator("#count").textContent(),"7");
   assert.equal(await page.locator("#result").textContent(),"—");
+  assert.equal(await page.locator("html").getAttribute("data-theme"),"light");
+  const fullWidth=await page.locator("#choice-fields").evaluate(el=>Math.abs(el.getBoundingClientRect().width-el.firstElementChild.getBoundingClientRect().width)<2);
+  assert(fullWidth,"Single BLE choice does not use available width");
+  await page.locator('[name="mode"][value="grades"]').check();
+  await assertMenuContrast(page,"light");
+  const grade=page.locator('select[data-field="grade"]').first();
+  await grade.selectOption("A+");
+  assert.equal(await grade.inputValue(),"A+");
+  assert.match(await page.locator("#progress-label").textContent(),/^1 \/ 14$/);
+  await page.locator("#clear").click();
+  await page.locator('[name="mode"][value="marks"]').check();
   await page.locator("#example").click();
   assert.match(await page.locator("#result").textContent(),/^\d\.\d\d$/);
   await page.locator('input[name="exam"][value="NEB"]').check();
@@ -60,6 +107,10 @@ try{
   assert.equal(await page.locator("#symbol-number").inputValue(),"");
   await page.locator("#theme").click();
   assert.equal(await page.locator("html").getAttribute("data-theme"),"dark");
+  await assertMenuContrast(page,"dark");
+  await page.locator("#theme").click();
+  await assertMenuContrast(page,"light");
+  await page.locator("#theme").click();
   await page.setViewportSize({width:360,height:800});
   await page.locator('[name="exam"][value="SEE"]').check();
   await page.locator("#example").click();
@@ -69,10 +120,13 @@ try{
   const preview=join(temp,"preview.html");
   execFileSync("python3",[join(root,"build_preview.py"),preview]);
   await page.goto(pathToFileURL(preview).href);
+  if(await page.locator("html").getAttribute("data-theme")!=="light")await page.locator("#theme").click();
+  await page.locator('[name="mode"][value="grades"]').check();
+  await assertMenuContrast(page,"light");
   await page.locator("#example").click();
   assert.match(await page.locator("#result").textContent(),/^\d\.\d\d$/);
   assert.deepEqual(errors,[]);
-  console.log("Browser smoke passed: BLE, SEE, NEB, elective changes, grades, PDF, clear, theme, mobile and offline preview.");
+  console.log("Browser smoke passed: BLE, SEE, NEB, elective changes, grades, PDF, clear, dropdown contrast in both themes, mobile and offline preview.");
 }finally{
   if(browser)await browser.close();
   await new Promise(resolve=>server.close(resolve));

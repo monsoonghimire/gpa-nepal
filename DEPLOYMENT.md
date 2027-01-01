@@ -2,14 +2,15 @@
 
 Target: `gpa.monsoonghimire.com.np`  
 Suggested separate repository: `monsoonghimire/gpa-nepal`  
-Candidate: 1.0.0-rc.1 (January 1, 2027)
+Candidate: 1.0.0-rc.2 (January 1, 2027)
 
 ## 1. Before publication
 - [x] User-approved v0.5 design retained.
 - [x] Calculation unit/regression tests and static build/CSP checks.
 - [x] PDF generation validated with example content and visually inspected.
 - [ ] Verify source-data limitations are acceptable for initial public release. SEE is a common subject subset, BLE local values differ, NEB non-credit/technical/other curricula not automatically supported.
-- [x] Automated browser smoke checks at desktop and mobile widths passed, including a browser-generated PDF download.
+- [x] RC1 browser smoke checks at desktop and mobile widths passed, including a browser-generated PDF download.
+- [ ] RC2 theme and dropdown regression checks (see latest GitHub Actions run).
 - [ ] Manually review the candidate on your actual device before publishing.
 - [x] Public repository visibility approved by Monsoon.
 - [ ] Decide licensing with Monsoon. No license has been assigned, and no user grade sheet, credentials, or private data should be committed.

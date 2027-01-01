@@ -7,7 +7,7 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* v0.4 — registered subject choices and local PDF export */
-.subject-choices { margin: 1rem 0 0; padding: .85rem 0 0; border: 0; border-top: 1px solid var(--border); min-width: 0; }
+.subject-choices { margin: 1rem 0 0; padding: .85rem 0 0; border: 0; border-top: 1px solid var(--line); min-width: 0; }
 .subject-choices[hidden], .add-button[hidden] { display: none; }
 .subject-choices legend { padding: 0 .45rem 0 0; font-size: .82rem; font-weight: 650; }
 .choice-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; }
@@ -18,7 +18,6 @@
 .report-controls .copy-button { margin-top: .2rem; }
 .report-controls .helper { margin: 0; line-height: 1.5; }
 @media(max-width:480px) { .choice-fields { grid-template-columns: minmax(0,1fr); } }
-.subject-choices { border-top-color: var(--line); }
 .choice-fields select, #student-name { height:42px; border:1px solid var(--line); border-radius:7px; background:var(--surface); padding:0 10px; color:var(--ink); }
 #student-name::placeholder { color:var(--muted); }
 
@@ -26,3 +25,110 @@
 #symbol-number::placeholder {color:var(--muted)}
 .report-controls label[for="symbol-number"] { display:block; }
 .optional-field {font-weight:400;color:var(--muted)}
+
+/* RC2: explicit control and menu colors, even when the OS uses another theme. */
+:root {
+  color-scheme: only light;
+  --control-line: #a5a5a5;
+  --menu-bg: #ffffff;
+  --menu-ink: #171717;
+  --menu-selected: #e6e6e6;
+  --menu-hover: #ededed;
+  --muted: #555555;
+}
+:root[data-theme="dark"] {
+  color-scheme: only dark;
+  --control-line: #606060;
+  --menu-bg: #242424;
+  --menu-ink: #f2f2f2;
+  --menu-selected: #484848;
+  --menu-hover: #383838;
+}
+select {
+  color-scheme: only light;
+  color: var(--menu-ink);
+  background-color: var(--menu-bg);
+}
+:root[data-theme="dark"] select { color-scheme: only dark; }
+select option, select optgroup {
+  background-color: var(--menu-bg);
+  color: var(--menu-ink);
+}
+.template-field select, .choice-fields select,
+#student-name, #symbol-number, .score-field {
+  border-color: var(--control-line);
+}
+.score-field.invalid { border-color: var(--danger); }
+.score-field select {
+  color: var(--menu-ink);
+  background-color: var(--soft);
+  cursor: pointer;
+}
+.score-field input { font-variant-numeric: tabular-nums; }
+.choice-fields > label:only-child { grid-column: 1 / -1; }
+/* Keep real select elements and keyboard semantics. Supporting browsers render
+   the picker in the top layer, with our colors instead of an OS-colored popup.
+   Other browsers retain their native picker and the explicit colors above. */
+@supports (appearance: base-select) and selector(::picker(select)) {
+  .score-field select, .score-field select::picker(select) {
+    appearance: base-select;
+  }
+  .score-field select {
+    align-items: center;
+    padding: 6px 9px;
+  }
+  .score-field select::picker(select) {
+    color: var(--menu-ink);
+    background: var(--menu-bg);
+    border: 1px solid var(--control-line);
+    border-radius: 8px;
+    padding: 4px;
+    max-height: min(320px, 60vh);
+    overflow-y: auto;
+    box-shadow: 0 6px 20px #0002;
+  }
+  .score-field select option {
+    padding: 7px 9px;
+    min-height: 32px;
+    border-radius: 4px;
+  }
+  .score-field select option:checked { background: var(--menu-selected); }
+  .score-field select option:hover, .score-field select option:focus-visible {
+    background: var(--menu-hover);
+    color: var(--menu-ink);
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
+  }
+}
+
+/* RC2: use desktop space efficiently; retain comfortable input sizes. */
+.subject-choices { margin-top: 14px; padding-top: 5px; }
+.subject-choices .helper { margin-top: 7px; }
+.choice-fields { gap: 8px 12px; }
+.hero h1 { font-size: clamp(35px, 4.6vw, 52px); }
+.hero { margin-bottom: 20px; }
+.panel-top { padding-bottom: 14px; }
+.subject-heading { margin: 14px 0 8px; }
+.result-header { margin-bottom: 10px; }
+.result-number { padding: 16px; }
+.result-number > div { margin: 5px 0 8px; }
+.result-number p { min-height: 0; }
+.completion { padding: 14px 0 12px; }
+.summary-data { margin: 12px 0; }
+.report-controls { gap: 6px; }
+.privacy, .result-note { margin-top: 9px; }
+.result-note { padding-top: 9px; }
+@media (min-width: 781px) {
+  .header-inner, .page, .site-footer { max-width: 1280px; }
+  .header-inner { height: 64px; }
+  .page { padding-top: 28px; }
+  .configuration { margin-top: 14px; }
+  .subject-entry { padding: 8px 0; }
+  .table-head { padding: 6px 0; }
+  .details-grid { margin-top: 18px; }
+}
+@media (min-width: 1001px) {
+  .header-inner, .page, .site-footer { padding-inline: 28px; }
+  .editor { padding: 20px; }
+  .exam-selector span { padding: 11px 8px; }
+}

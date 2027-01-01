@@ -1,6 +1,11 @@
-# GPA Nepal — 1.0 release candidate (RC1)
+# GPA Nepal — 1.0 release candidate (RC2)
 Developer: Monsoon Ghimire  
 Planned domain: gpa.monsoonghimire.com.np
+
+## RC2 refinements
+- Explicit theme-aware dropdown colors, with a native accessible customizable picker in supporting browsers and a native fallback elsewhere.
+- Compact desktop spacing, full-width single local subject choice, consolidated subject guidance and clearer form outlines.
+- Marks input, subject combinations, GPA engine and PDF report logic are unchanged.
 
 ## Run
 Open a terminal in this folder and run `python3 -m http.server 8000`.
