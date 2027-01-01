@@ -1,0 +1,79 @@
+# GPA Nepal — supervised release checklist
+
+Target: `gpa.monsoonghimire.com.np`  
+Suggested separate repository: `monsoonghimire/gpa-nepal`  
+Candidate: 1.0.0-rc.1 (January 1, 2027)
+
+## 1. Before publication
+- [x] User-approved v0.5 design retained.
+- [x] Calculation unit/regression tests and static build/CSP checks.
+- [x] PDF generation validated with example content and visually inspected.
+- [ ] Verify source-data limitations are acceptable for initial public release. SEE is a common subject subset, BLE local values differ, NEB non-credit/technical/other curricula not automatically supported.
+- [ ] Run the browser smoke checks on desktop and mobile. Test an actual downloaded PDF.
+- [x] Public repository visibility approved by Monsoon.
+- [ ] Decide licensing with Monsoon. No license has been assigned, and no user grade sheet, credentials, or private data should be committed.
+- [ ] Review the published preview before changing DNS.
+
+## 2. GitHub repository (owner approves)
+The separate public repository named `gpa-nepal` has been created with owner approval. Do not alter the portfolio's existing
+repository. GitHub Free supports Pages for public repositories; private repository
+Pages availability depends on the plan. A public repository exposes its source
+code; public Pages hosting is separate from the GitHub repository visibility.
+
+Upload the complete source folder (including hidden CI and Jekyll configuration
+files), not the outer ZIP. If using Git locally:
+```bash
+git init -b main
+git add .
+git commit -m "Prepare GPA Nepal 1.0 release candidate"
+git remote add origin https://github.com/monsoonghimire/gpa-nepal.git
+git push -u origin main
+```
+Only run the push after repository creation, approval, and authentication.
+The quality-check workflow runs on pushes and pull requests; it does not deploy.
+
+## 3. Quality checks
+```bash
+npm test
+npm run check:release
+npm install --no-save --no-package-lock playwright@1.62.1
+npx playwright install chromium
+npm run test:browser
+```
+Playwright is developer-only tooling, not a dependency needed by users of the website.
+Locally activate a simple development server with `python3 -m http.server 8000`.
+For an offline HTML preview run `python3 build_preview.py`.
+
+## 4. Pages and domain — only after publication approval
+1. Follow GitHub's official Pages domain verification instructions. If the existing
+   apex domain is already verified, confirm that the account owns its immediate
+   subdomain as well. Do not modify the portfolio's existing records.
+2. In the new repo's Settings → Pages, select Deploy from a branch, `main` / root,
+   after CI passes. Verify the default Pages address; do not claim it exists beforehand.
+3. Set the Pages custom domain to `gpa.monsoonghimire.com.np`.
+4. In the existing Cloudflare zone for `monsoonghimire.com.np`, add only the new
+   `gpa` record, after checking it does not already exist:
+   
+   | Type | Name | Value |
+   |---|---|---|
+   | CNAME | gpa | monsoonghimire.github.io |
+   
+   Use DNS-only initially to simplify GitHub domain and certificate validation.
+   Do not include the repository name in the CNAME target; do not alter the apex
+   or existing portfolio DNS. Avoid wildcard records.
+5. Verify domain resolution, wait for GitHub's certificate issuance, then enforce HTTPS.
+   Check tablet and phone views, calculation behavior, accessible keyboard navigation,
+   downloadable PDFs, link destinations, and theme contrast on the deployed host.
+6. After owner approval, tag the validated release `v1.0.0` and update the version metadata.
+   If anything fails, hold release or disable the new site's Pages publishing. Do not
+   remove or change unrelated domain records.
+
+## Official documentation
+- GitHub Pages publishing: https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+- Domain management: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
+- Domain verification: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages
+
+## Status
+The separate public repository was created with owner approval. No website hosting or DNS changes have been performed in preparing this release candidate. Current local browser binary is missing,
+so the browser smoke run remains outstanding. Automated logic and static checks
+passed, and the PDF export was verified with a Canvas-compatible renderer.

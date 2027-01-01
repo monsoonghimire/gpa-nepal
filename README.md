@@ -1,2 +1,75 @@
-# gpa-nepal
-Unofficial, privacy-focused GPA calculator for BLE, SEE and NEB Class 12 students in Nepal.
+# GPA Nepal — 1.0 release candidate (RC1)
+Developer: Monsoon Ghimire  
+Planned domain: gpa.monsoonghimire.com.np
+
+## Run
+Open a terminal in this folder and run `python3 -m http.server 8000`.
+Open http://localhost:8000. No backend, database, third-party UI packages or external fonts.
+For a no-server portable HTML demo: `python3 build_preview.py` then open GPA-Nepal-Preview.html.
+Tests: `npm test` or `node --test`.
+Static release checks: `npm run check:release`.
+
+## Phase 3/4: user interface and report
+- Compact side-by-side theory/internal inputs grouped by subject; mobile stacked rows.
+- Immediate loading of a matching template when an examination/combination changes;
+  confirmation before replacing filled entries.
+- Marks / grades modes retain known original marks and grades without inventing missing marks.
+- Custom subject settings: name, full marks, component credits, component inclusion, remove/add.
+- Weighted grade point per subject and live full GPA, but only when all enabled entries are valid.
+- Clear entries, realistic example, light/dark theme, source references and grading table.
+- Guided NEB elective group selection, SEE Optional I/II choices and BLE local-subject categories.
+- Download a local A4 PDF of the estimate with student name, marks or grades, watermarks and page numbering.
+  The report is deliberately distinct from an official transcript and carries no official seals or verification details. A symbol number is optional and self-reported.
+- Only the theme preference may be stored locally; names, optional symbol numbers, marks and grades are not persisted or transmitted. PDFs are deliberately saved by the user; the image-based export has no selectable text.
+
+## Learn the architecture
+- index.html: semantic structure and accessible controls.
+- style.css: responsive black/white layout, theme tokens and states.
+- engine.mjs: pure official-scale grading and weighted GPA.
+- subjects.mjs: eight source-backed templates and guided choice catalog.
+- view-model.mjs: subject grouping, marks and grade input, validation, summary and mode consistency.
+- app.mjs: events, template loading, rendering and live result.
+- report.mjs: validated report data, canvas drawing and a minimal JPEG-backed PDF writer.
+- tests: 70 automated tests including 3.60 BLE and 3.66 SEE sample results.
+- DATA-NOTES.md: source audit and limitations.
+- build_preview.py: builds a portable HTML preview from the modular source.
+
+## Use
+Select an examination and subject combination. Enter all theory/internal scores or letter grades.
+Check each subject name, full marks and credit hours against your own grade sheet, especially
+the local BLE subject. The ellipsis button expands each subject's settings.
+A custom subject is editable; disable only a component that is genuinely not applicable.
+Changing a template replaces current entries; changing one guided subject replaces only that subject and requires confirmation when it has scores. Mode switching does not fabricate original marks.
+Enter a student name (and optionally a self-reported symbol number) and complete your entries to download the unofficial PDF (including NG results).
+Incomplete or invalid entries do not receive a numeric GPA; a below-minimum grade likewise
+withholds the result. Subject "GP" is a weighted grade point, not a claimed official final letter grade.
+
+## Rules and limitations
+- Letter Grading Directive, 2083, Annex 1 and section 6(2)(a):
+  https://moecdc.gov.np/content/647/letter-grading-directory--2083/
+  https://giwmscdnone.gov.np/media/pdf_upload/LetterGrading083_k5pneb6.pdf
+- Teacher, school, municipality and exam-year variations require confirmation. See DATA-NOTES.md.
+- Guided NEB general-education electives are based on the July 2026 subject list. SEE includes a subset of common Optional I/II subjects; some SEE mark splits are based on a reproduced 2082 notice and the standard 4-credit weighting. Not all school-specific combinations have been verified. Technical/vocational,
+  non-credit, historic/re-exam policies and school-specific terminal examinations require
+  additional research. Custom mode is available for verified values.
+- Minimum grade rules are a conservative product decision for estimates, not a certificate decision.
+- 70 automated Node tests passed; static HTML and portable script were checked. The PDF rendering was visually inspected using a native Canvas-compatible renderer and opened as an A4 PDF. Actual browser
+  rendering, live DOM interactions, download behavior and visual mobile verification remain outstanding
+  because the installed browser executable is unavailable in the development environment.
+- Design approved through v0.5. Nothing deployed yet. Run browser QA before promoting the release candidate to production.
+
+## v0.5 report refinements
+- Pale sky-blue report accent, serif title, compact student/exam information, serial numbers and verified theory subject reference codes.
+- Mark totals for theory, internal, combined, and credit hours appear with the compact estimated GPA directly under the final subject table.
+- Grade-only input does not imply raw marks. BLE or unverified/manual subject codes are displayed as a dash.
+- Optional self-reported symbol number. No date of birth, registration number, school logo, school identification details or signatures.
+- Website retains its original monochrome theme. PDF is image-based, and a generated NEB, SEE and multi-page sample were rendered and inspected with a native Canvas-compatible renderer. Browser UI/download testing remains outstanding.
+
+## Release candidate (1 January 2027)
+- Approved v0.5 interface and PDF layout preserved.
+- 82 NEB general-education elective catalog entries; 18 common SEE optional entries; 7-subject BLE standard structure. These are not claims of complete nationwide curriculum eligibility.
+- Input validation includes finite practical limits for manual data (0.01–100 component credit hours, 1–10,000 full marks). These are application safeguards, not board regulations.
+- Strict client-side CSP; standalone preview includes exact hashes for inline script and CSS. No tracking, analytics or runtime external dependencies; only theme preference is retained by the app. Report files remain on the device unless the user shares them.
+- GitHub Actions CI configuration performs automated tests and browser smoke testing without automatic publication. Browser runtime installation and the resulting CI run are still required.
+- `DEPLOYMENT.md`: supervised GitHub Pages/domain setup and release checklist.
+- Public GitHub repository approved by Monsoon: https://github.com/monsoonghimire/gpa-nepal. No license selected yet; production publication remains separate.

@@ -1,0 +1,14 @@
+{
+  "name": "gpa-nepal",
+  "version": "1.0.0-rc.1",
+  "description": "Unofficial client-side GPA calculator for BLE, SEE and NEB Class 12 in Nepal.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "preview": "python3 build_preview.py",
+    "check:release": "python3 qa/check-release.py",
+    "test:browser": "node qa/browser-smoke.mjs"
+  },
+  "engines": {"node": ">=22"}
+}

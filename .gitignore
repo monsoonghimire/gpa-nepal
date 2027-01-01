@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+*.pyc
+GPA-Nepal-Preview.html
+playwright-report/
+test-results/
+.env
+.env.*
+*.pdf
+.DS_Store
