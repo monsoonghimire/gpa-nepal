@@ -98,3 +98,12 @@ The first release remains modern general education, with an editable manual mode
 It does not cover old-curriculum SEE, technical/vocational programs, or every
 municipality's local curriculum. More source checks are required before enlarging
 coverage. No actual student marks or identifiers are embedded in the release.
+
+## RC1 test confirmation
+GitHub Actions quality-check run #1 completed successfully against commit
+efef94a98470c2265f1e49381378b9d46098e548:
+https://github.com/monsoonghimire/gpa-nepal/actions/runs/53122440706
+70 unit/regression tests, release integrity checks, and browser smoke for BLE,
+SEE, NEB, elective changes, grade inputs, PDF download, clear entries, theme,
+360px mobile viewport and offline preview all passed. Source-data limitations
+remain documented; no website publication or DNS change was performed.

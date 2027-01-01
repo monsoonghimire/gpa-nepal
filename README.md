@@ -53,23 +53,21 @@ withholds the result. Subject "GP" is a weighted grade point, not a claimed offi
   non-credit, historic/re-exam policies and school-specific terminal examinations require
   additional research. Custom mode is available for verified values.
 - Minimum grade rules are a conservative product decision for estimates, not a certificate decision.
-- 70 automated Node tests passed; static HTML and portable script were checked. The PDF rendering was visually inspected using a native Canvas-compatible renderer and opened as an A4 PDF. Actual browser
-  rendering, live DOM interactions, download behavior and visual mobile verification remain outstanding
-  because the installed browser executable is unavailable in the development environment.
-- Design approved through v0.5. Nothing deployed yet. Run browser QA before promoting the release candidate to production.
+- 70 automated Node tests passed; static HTML and portable script were checked. The PDF rendering was visually inspected using a native Canvas-compatible renderer and opened as an A4 PDF. GitHub Actions run #1 successfully executed Chromium automation for desktop and 360px mobile width, including grade and elective changes, PDF downloads and the offline preview. Manual testing on real student devices is still recommended.
+- Design approved through v0.5. Nothing deployed yet. Browser smoke QA passed in GitHub Actions. Verify real devices and obtain publication approval before promoting the release candidate.
 
 ## v0.5 report refinements
 - Pale sky-blue report accent, serif title, compact student/exam information, serial numbers and verified theory subject reference codes.
 - Mark totals for theory, internal, combined, and credit hours appear with the compact estimated GPA directly under the final subject table.
 - Grade-only input does not imply raw marks. BLE or unverified/manual subject codes are displayed as a dash.
 - Optional self-reported symbol number. No date of birth, registration number, school logo, school identification details or signatures.
-- Website retains its original monochrome theme. PDF is image-based, and a generated NEB, SEE and multi-page sample were rendered and inspected with a native Canvas-compatible renderer. Browser UI/download testing remains outstanding.
+- Website retains its original monochrome theme. PDF is image-based, and a generated NEB, SEE and multi-page sample were rendered and inspected with a native Canvas-compatible renderer. Browser UI/download smoke tests subsequently passed in release-candidate CI.
 
 ## Release candidate (1 January 2027)
 - Approved v0.5 interface and PDF layout preserved.
 - 82 NEB general-education elective catalog entries; 18 common SEE optional entries; 7-subject BLE standard structure. These are not claims of complete nationwide curriculum eligibility.
 - Input validation includes finite practical limits for manual data (0.01–100 component credit hours, 1–10,000 full marks). These are application safeguards, not board regulations.
 - Strict client-side CSP; standalone preview includes exact hashes for inline script and CSS. No tracking, analytics or runtime external dependencies; only theme preference is retained by the app. Report files remain on the device unless the user shares them.
-- GitHub Actions CI configuration performs automated tests and browser smoke testing without automatic publication. Browser runtime installation and the resulting CI run are still required.
+- GitHub Actions CI configuration performs automated tests and browser smoke testing without automatic publication. First CI run passed all steps, including the browser smoke test: https://github.com/monsoonghimire/gpa-nepal/actions/runs/53122440706
 - `DEPLOYMENT.md`: supervised GitHub Pages/domain setup and release checklist.
 - Public GitHub repository approved by Monsoon: https://github.com/monsoonghimire/gpa-nepal. No license selected yet; production publication remains separate.

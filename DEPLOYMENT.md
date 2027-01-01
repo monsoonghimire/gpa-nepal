@@ -9,7 +9,8 @@ Candidate: 1.0.0-rc.1 (January 1, 2027)
 - [x] Calculation unit/regression tests and static build/CSP checks.
 - [x] PDF generation validated with example content and visually inspected.
 - [ ] Verify source-data limitations are acceptable for initial public release. SEE is a common subject subset, BLE local values differ, NEB non-credit/technical/other curricula not automatically supported.
-- [ ] Run the browser smoke checks on desktop and mobile. Test an actual downloaded PDF.
+- [x] Automated browser smoke checks at desktop and mobile widths passed, including a browser-generated PDF download.
+- [ ] Manually review the candidate on your actual device before publishing.
 - [x] Public repository visibility approved by Monsoon.
 - [ ] Decide licensing with Monsoon. No license has been assigned, and no user grade sheet, credentials, or private data should be committed.
 - [ ] Review the published preview before changing DNS.
@@ -74,6 +75,4 @@ For an offline HTML preview run `python3 build_preview.py`.
 - Domain verification: https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages
 
 ## Status
-The separate public repository was created with owner approval. No website hosting or DNS changes have been performed in preparing this release candidate. Current local browser binary is missing,
-so the browser smoke run remains outstanding. Automated logic and static checks
-passed, and the PDF export was verified with a Canvas-compatible renderer.
+The separate public repository was created with owner approval. No website hosting or DNS changes have been performed in preparing this release candidate. Local browser binary is missing, but GitHub Actions run #1 completed successfully. It passed 70 tests, static release checks, and the Chromium PDF/desktop/mobile/offline smoke test. The PDF design was also visually checked with a Canvas-compatible renderer. See https://github.com/monsoonghimire/gpa-nepal/actions/runs/53122440706.
