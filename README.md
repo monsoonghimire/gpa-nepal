@@ -1,6 +1,12 @@
-# GPA Nepal — v1.1 SEO and Growth
+# GPA Nepal — v1.2 Student guides and organic growth
 Developer: Monsoon Ghimire  
 Live site: https://gpa.monsoonghimire.com.np/
+
+## v1.2 — Student guides and organic growth
+- [Calculate GPA from marks](https://gpa.monsoonghimire.com.np/guides/calculate-gpa/): a full worked NEB example with a test against the existing engine and source-backed credits.
+- [Read a grade sheet](https://gpa.monsoonghimire.com.np/guides/read-grade-sheet/): component abbreviations, NG, privacy and limitations.
+- Genuine article links on each calculator page, six canonical URLs in the sitemap, and responsive guide pages that respect the saved light/dark theme.
+- Edit guide content in `build_guides.py`; regenerate exam and guide pages with `npm run build:pages`. No student tracking, paid links, or fabricated result data.
 
 ## v1.1 — SEO and growth
 - Three crawlable, fully functional examination pages: [BLE](https://gpa.monsoonghimire.com.np/ble/), [SEE](https://gpa.monsoonghimire.com.np/see/), [NEB](https://gpa.monsoonghimire.com.np/neb/).

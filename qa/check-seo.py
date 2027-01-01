@@ -8,7 +8,7 @@ import json
 
 root = Path(__file__).resolve().parents[1]
 site = "https://gpa.monsoonghimire.com.np/"
-pages = {"": "BLE", "ble/": "BLE", "see/": "SEE", "neb/": "NEB"}
+pages = {"": "BLE", "ble/": "BLE", "see/": "SEE", "neb/": "NEB", "guides/calculate-gpa/": None, "guides/read-grade-sheet/": None}
 class Audit(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -56,17 +56,26 @@ for slug,exam in pages.items():
     assert a.meta["og:url"] == site+slug
     assert a.meta["og:title"] == a.title == a.meta["twitter:title"]
     assert a.meta["og:description"] == a.meta["description"] == a.meta["twitter:description"]
-    assert a.h1 and a.selected == [exam]
+    assert a.h1 and a.selected == ([exam] if exam else [])
     assert "noindex" not in a.meta.get("robots","").lower()
-    assert a.meta["version"] == "1.1.0"
+    assert a.meta["version"] == "1.2.0"
     assert a.title not in titles and a.meta["description"] not in descriptions
     titles.add(a.title);descriptions.add(a.meta["description"])
-    assert set(urljoin(site+slug,href) for href in a.links) >= set(urls[1:])
-    assert all((path.parent/asset).is_file() for asset in a.assets)
-    assert a.grade_table[1::3] == [b[1] for b in bands]
-    assert a.grade_table[2::3] == ["—" if b[2] is None else f"{b[2]:.1f}" for b in bands]
-    if slug:
-        assert "Worked example:" in html
+    links = set(urljoin(site+slug,href) for href in a.links)
+    if exam:
+        assert links >= set(urls[1:])
     else:
-        assert '"@type":"WebSite","name":"GPA Nepal"' in html
-print("SEO checks passed: four unique crawlable pages, canonical URLs, sitemap, metadata, links, initial exams, and grade table parity.")
+        assert site in links and any(url in links and url != site+slug for url in urls[-2:])
+    assert all((path.parent/asset).is_file() for asset in a.assets)
+    if exam:
+        assert a.grade_table[1::3] == [b[1] for b in bands]
+        assert a.grade_table[2::3] == ["—" if b[2] is None else f"{b[2]:.1f}" for b in bands]
+        if slug:
+            assert "Worked example:" in html
+        else:
+            assert '"@type":"WebSite","name":"GPA Nepal"' in html
+            assert a.meta.get("google-site-verification"), "Keep the existing Search Console ownership tag"
+    else:
+        assert "grade" in html.lower() and "CDC Letter Grading Directive" in html
+        assert not a.meta.get("google-site-verification")
+print("SEO checks passed: six unique crawlable pages, canonical URLs, sitemap, metadata, links, initial exams, and grade table parity.")

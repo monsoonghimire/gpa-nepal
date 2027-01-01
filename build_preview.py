@@ -30,7 +30,7 @@ html=html.replace("style-src 'self';", "style-src "+csp_hash(style_body)+";")
 html = html.replace('<link rel="stylesheet" href="style.css">', "<style>"+style_body+"</style>")
 html = html.replace('<script type="module" src="app.mjs"></script>', "")
 html = html.replace('href="favicon.png"', 'href="data:image/png;base64,'+base64.b64encode((root/"favicon.png").read_bytes()).decode("ascii")+'"')
-for slug in ("ble", "see", "neb"):
+for slug in ("ble", "see", "neb", "guides/calculate-gpa", "guides/read-grade-sheet"):
     html = html.replace(f'href="{slug}/"', f'href="https://gpa.monsoonghimire.com.np/{slug}/"')
 html = html.replace("</body>", "<script>"+script_body+"</script>\n</body>")
 destination.write_text(html, encoding="utf-8")

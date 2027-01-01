@@ -13,7 +13,10 @@ const root=dirname(dirname(fileURLToPath(import.meta.url)));
 const assets={"/":"index.html","/index.html":"index.html","/style.css":"style.css",
   "/engine.mjs":"engine.mjs","/subjects.mjs":"subjects.mjs","/view-model.mjs":"view-model.mjs",
   "/report.mjs":"report.mjs","/app.mjs":"app.mjs","/favicon.png":"favicon.png",
-  "/ble/":"ble/index.html","/see/":"see/index.html","/neb/":"neb/index.html"};
+  "/ble/":"ble/index.html","/see/":"see/index.html","/neb/":"neb/index.html",
+  "/guides/calculate-gpa/":"guides/calculate-gpa/index.html",
+  "/guides/read-grade-sheet/":"guides/read-grade-sheet/index.html",
+  "/guide-theme.mjs":"guide-theme.mjs"};
 const server=createServer(async(req,res)=>{
   const file=assets[new URL(req.url,"http://localhost").pathname];
   if(!file){res.writeHead(404).end();return;}
@@ -131,6 +134,23 @@ try{
   }
   await page.locator('.brand').click();
   await page.waitForURL(url+"/");
+  // Guides are readable, connected by real links and share the saved theme.
+  await page.locator('a[href="guides/calculate-gpa/"]').click();
+  await page.waitForURL(url+"/guides/calculate-gpa/");
+  assert.match(await page.locator("h1").textContent(),/calculate GPA from marks/);
+  assert.equal(await page.locator("html").getAttribute("data-theme"),"dark");
+  assert.equal(await page.locator("#worked-example tbody tr").count(),6);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Guide mobile overflow");
+  await page.locator("#theme").click();
+  assert.equal(await page.locator("html").getAttribute("data-theme"),"light");
+  await page.locator('a[href="../read-grade-sheet/"]').click();
+  await page.waitForURL(url+"/guides/read-grade-sheet/");
+  assert.match(await page.locator("h1").textContent(),/read your grade sheet/);
+  assert.equal(await page.locator("html").getAttribute("data-theme"),"light");
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"Grade-sheet guide mobile overflow");
+  await page.locator(".guide-cta").click();
+  await page.waitForURL(url+"/#calculator");
+  assert.equal(await page.locator("#count").textContent(),"7");
   // The standalone file must execute under its generated hash-based CSP, even on file://.
   const preview=join(temp,"preview.html");
   execFileSync("python3",[join(root,"build_preview.py"),preview]);

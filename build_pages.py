@@ -63,6 +63,7 @@ def page(slug, data, home):
     html = html.replace('0 / 14', f'0 / {components}').replace('max="14">0 of 14', f'max="{components}">0 of {components}')
     for other in PAGES:
         html = html.replace(f'href="{other}/"', f'href="../{other}/"' + (' aria-current="page"' if other == slug else ''))
+    html = html.replace('href="guides/', 'href="../guides/')
     html = html.replace('<!-- examination guide -->', '<section class="panel info-card exam-guide">'+data["guide"]+'</section>')
     return html
 

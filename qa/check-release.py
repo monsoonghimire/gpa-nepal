@@ -40,7 +40,7 @@ def inspect(html):
         assert "://" not in asset and (root/asset).is_file(),f"Bad asset: {asset}"
     return a
 source=(root/"index.html").read_text()
-assert "1.1.0" in source
+assert "1.2.0" in source
 inspect(source)
 for filename in ["engine.mjs","subjects.mjs","view-model.mjs","report.mjs","app.mjs"]:
     run(["node","--check",str(root/filename)],check=True)
